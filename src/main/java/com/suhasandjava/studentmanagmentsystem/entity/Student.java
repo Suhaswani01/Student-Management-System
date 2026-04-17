@@ -28,7 +28,7 @@ public class Student {
         this.email = email;
     }
 
-    // ✅ GETTERS & SETTERS (REQUIRED)
+   
 
     public int getId() {
         return id;

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div><input type="file"  id="fileInput">
+<button onclick=""download()">downlaod </button>
+</div>
+<script>
+let selectedFile;
+
+document.getElementById("fileInput").addEventListener("change", function(e) {
+    selectedFile = e.target.files[0];
+
+    console.log("File Name:", selectedFile.name);
+    console.log("File Size:", selectedFile.size);
+});
+
+function downloadFile() {
+
+    if (!selectedFile) {
+        alert("Please upload file first!");
+        return;
+    }
+
+    const url = URL.createObjectURL(selectedFile);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = selectedFile.name;
+
+    document.body.appendChild(a);
+    a.click();
+
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+</script>
+</body>
+</html>
